@@ -212,7 +212,7 @@ def show_flows_report(parent, nodes, links):
 
         txt.insert(tk.END, "\n")
 
-    txt.insert(tk.END, "=" * 44 + "\n")
+    txt.insert(tk.END,"\n")
     txt.insert(tk.END, f"Общая длина проложенного кабеля: {total_network_length} px\n")
     txt.config(state=tk.DISABLED)
 
@@ -226,8 +226,8 @@ def show_delays_report(parent, nodes, links, packet_size):
     if overloaded:
         messagebox.showwarning(
             "Перегрузка каналов",
-            "В сети есть перегруженные каналы (выделены красным, T >= C)!\n"
-            "Кликните по красному каналу и увеличьте его ПС в Инспекторе справа.",
+            "В сети есть перегруженные каналы!\n"
+            "Кликните по красному каналу и увеличьте его пропускную способность.",
         )
         return
 
@@ -267,7 +267,7 @@ def show_delays_report(parent, nodes, links, packet_size):
         txt.insert(tk.END, f"Размер пакета: {int(packet_size)} бит\n")
         txt.insert(tk.END, f"Задержка канала: {delay_str}\n\n")
 
-    txt.insert(tk.END, "=" * 44 + "\n")
+    txt.insert(tk.END,"\n")
     txt.insert(tk.END, f"Средняя задержка по сети: {avg_delay:.2f} мс\n")
     txt.config(state=tk.DISABLED)
 
@@ -404,7 +404,7 @@ def show_route_delays_report(parent, nodes, links, matrix, packet_size):
     if overloaded:
         messagebox.showwarning(
             "Перегрузка каналов",
-            "В сети есть перегруженные каналы (выделены красным, T >= C)!\n"
+            "В сети есть перегруженные каналы!\n"
             "Сначала увеличьте их пропускную способность.",
         )
         return

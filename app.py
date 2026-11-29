@@ -50,7 +50,6 @@ class NetworkTopologyApp:
         self._refresh_all()
 
     def _setup_ui(self):
-        # Нижняя строка состояния
         self.status_bar = tk.Frame(
             self.root, bg=THEME["bg_panel"], height=30,
             highlightthickness=1, highlightbackground=THEME["border"]
@@ -71,7 +70,7 @@ class NetworkTopologyApp:
 
         self.status_hint = tk.Label(
             self.status_bar,
-            text="ЛКМ узел: Дейкстра / двигать  |  ЛКМ канал: инспектор  |  ПКМ: меню",
+            text="ЛКМ узел: Путь / двигать  |  ЛКМ канал: инспектор  |  ПКМ: меню",
             bg=THEME["bg_panel"],
             fg=THEME["text_muted"],
             font=("Segoe UI", 8),
@@ -79,7 +78,6 @@ class NetworkTopologyApp:
         )
         self.status_hint.pack(side=tk.RIGHT)
 
-        # Основная трехколоночная область
         self.main_area = tk.Frame(self.root, bg=THEME["bg_main"])
         self.main_area.pack(side=tk.TOP, fill=tk.BOTH, expand=True)
 
@@ -87,7 +85,6 @@ class NetworkTopologyApp:
         self._build_right_inspector()
         self._build_center_canvas()
 
-        # Контекстное меню ПКМ
         self.menu = tk.Menu(
             self.root, tearoff=0,
             bg=THEME["bg_panel"], fg=THEME["text_main"],
@@ -161,7 +158,6 @@ class NetworkTopologyApp:
         )
         self.canvas.pack(fill=tk.BOTH, expand=True)
 
-        # Плашка маршрута Дейкстры в правом верхнем углу холста
         self.info_label = tk.Label(
             self.canvas,
             text="",
@@ -193,7 +189,6 @@ class NetworkTopologyApp:
             pady=12,
         ).pack(fill=tk.X)
 
-        # Карточка параметров выбранного канала
         self.insp_card = tk.Frame(
             self.right_panel, bg=THEME["bg_card"], padx=12, pady=12,
             highlightthickness=1, highlightbackground=THEME["border"]
@@ -227,7 +222,6 @@ class NetworkTopologyApp:
         )
         self.insp_hint_lbl.pack(fill=tk.X, pady=6)
 
-        # Контейнер метрик канала (показывается, когда канал выбран)
         self.insp_details_frame = tk.Frame(self.insp_card, bg=THEME["bg_card"])
 
         self.insp_length_lbl = self._add_metric_row(self.insp_details_frame, "Длина (L):")
@@ -305,7 +299,6 @@ class NetworkTopologyApp:
         self.insp_flows_text.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         flows_scroll.config(command=self.insp_flows_text.yview)
 
-        # Нижняя карточка: Сводка сети
         self.summary_card = tk.Frame(
             self.right_panel, bg=THEME["bg_card"], padx=12, pady=10,
             highlightthickness=1, highlightbackground=THEME["border"]
@@ -527,7 +520,7 @@ class NetworkTopologyApp:
         total_distance = calculate_path_distance(self.nodes, self.current_path_nodes)
         path_names = [get_node_by_id(self.nodes, nid).name for nid in self.current_path_nodes]
         path_str = " -> ".join(path_names)
-        self.info_label.config(text=f"Маршрут Дейкстры\nПуть: {path_str}\nРасстояние: {int(total_distance)} px")
+        self.info_label.config(text=f"Путь: {path_str}\nРасстояние: {int(total_distance)} px")
         self.info_label.place(relx=0.98, rely=0.02, anchor="ne")
 
     def calculate_network(self):
@@ -543,7 +536,6 @@ class NetworkTopologyApp:
         self.highlighted_path_links.clear()
         self.info_label.place_forget()
 
-        # Если есть перегрузка и ничего не выбрано, сразу покажем первый перегруженный канал в Инспекторе
         if overloaded and (self.selected_link is None or not self.selected_link.is_overloaded()):
             self.selected_link = overloaded[0]
 
@@ -552,8 +544,8 @@ class NetworkTopologyApp:
         if overloaded:
             messagebox.showwarning(
                 "Перегрузка сети",
-                f"Обнаружено перегруженных каналов: {len(overloaded)} шт. (выделены красным).\n"
-                f"Увеличьте их пропускную способность в панели Инспектора справа.",
+                f"Обнаружено перегруженных каналов: {len(overloaded)} штук.\n"
+                f"Увеличьте их пропускную способность.",
             )
 
     def get_node_at(self, x, y):
@@ -597,7 +589,6 @@ class NetworkTopologyApp:
         self.canvas.delete("all")
         self._draw_grid()
 
-        # Отрисовка каналов
         for link in self.links:
             n1 = get_node_by_id(self.nodes, link.v1)
             n2 = get_node_by_id(self.nodes, link.v2)
@@ -651,7 +642,6 @@ class NetworkTopologyApp:
                 mid_x, mid_y, text=text_info, fill=text_color, font=("Consolas", 8, "bold")
             )
 
-        # Отрисовка узлов
         for node in self.nodes:
             is_sel = node == self.selected_node
             fill_color = THEME["node_selected"] if is_sel else THEME["node_fill"]
@@ -669,7 +659,6 @@ class NetworkTopologyApp:
                 fill=fill_color, outline=outline_color, width=2.5 if is_sel else 2
             )
 
-            # Центральная точка узла
             self.canvas.create_oval(
                 node.x - 3, node.y - 3, node.x + 3, node.y + 3,
                 fill=THEME["danger"], outline=THEME["danger"]

@@ -4,7 +4,7 @@ from models import Node, Link
 
 def load_data_from_file(filename):
     if not os.path.exists(filename):
-        print(f"ОШИБКА: Файл '{filename}' не найден! Программа ищет его здесь: {os.getcwd()}")
+        print(f"ОШИБКА: Файл '{filename}' не найден!")
         return 1024.0, [], [], []
 
     with open(filename, 'r', encoding='utf-8') as f:
